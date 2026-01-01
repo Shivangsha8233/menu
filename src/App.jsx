@@ -3,16 +3,26 @@ import Header from './components/Header';
 import CategoryTabs from './components/CategoryTabs';
 import MenuCard from './components/MenuCard';
 import ImagePreview from './components/ImagePreview';
+import Loader from './components/Loader';
 import { MENU_DATA } from './data/menuData';
 import { motion, AnimatePresence } from 'framer-motion';
 
 function App() {
+  const [loading, setLoading] = useState(true);
   const [filterType, setFilterType] = useState('NON_VEG');
   const [activeCategory, setActiveCategory] = useState('');
   const [selectedItem, setSelectedItem] = useState(null);
 
   const categories = MENU_DATA[filterType].map(c => c.category);
   const sectionRefs = useRef({});
+
+  useEffect(() => {
+    // Simulate loading time
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 2500);
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     if (categories.length > 0) {
@@ -67,6 +77,10 @@ function App() {
 
   return (
     <div className="min-h-screen bg-white">
+      <AnimatePresence>
+        {loading && <Loader key="loader" />}
+      </AnimatePresence>
+
       <Header filterType={filterType} setFilterType={setFilterType} />
 
       <CategoryTabs
